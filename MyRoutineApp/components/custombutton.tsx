@@ -1,16 +1,32 @@
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { Pressable, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 type CustomButtonProps = {
+    //tipo de dato: cadena
     title: string;
+    //tipo de dato: funcion vacia o metodo
+    onPressButton: () => void;
+    //tipo: union de literales
+    variant?: "primary" | "secondary" | "tertiary"
+    disabled?: boolean;
+    //tipo: literal
+    //variant:"primary"
 }
 
-export default function CustomButton({title}: CustomButtonProps){
+export default function CustomButton({title, onPressButton, variant, disabled=false}: CustomButtonProps){
 
     return(
-        <TouchableOpacity style={styles.button} onPress={()=>{}}>
+        <Pressable 
+        style={styles.button} 
+        onPress={onPressButton} 
+        disabled={disabled}>
             <Text style={styles.buttonText}>{title}</Text>
-        </TouchableOpacity>
+
+        </Pressable>
     )
+}
+
+const gestStyles = (variant: "primary" | "secondary" | "tertiary") => {
+    
 }
 
 const styles = StyleSheet.create({
